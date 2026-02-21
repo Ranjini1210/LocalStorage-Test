@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>LocalStorage</title>
+    </head>
+    <body>
+        <h2>Login Form Using Local Storage</h2>
+        <form id="myForm" method="POST" action="Local Target.html">
+            <label for="name">Name : </label>
+            <input id="name" type="text" placeholder="Enter your name" required>
+            <br><br>
+            <label for="pwd">Password : </label>
+            <input id="pwd" type="password" placeholder="Enter your password" required>
+            <br><br>
+            <button type="sumbit">Submit</button>
+        </form>
+        <script>
+            document.getElementById("myForm");
+            document.addEventListener("sumbit",function(local){
+                local.preventDefault();
+                const form=local.target;
+                const data = {};
+                new FormData(form).forEach((value,key) => (data[key] = value ));
+                localStorage.setItem("formData", JSON stringify(data));
+                form.submit();
+            });
+        </script>
+    </body>
+</html>
